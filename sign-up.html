@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be first to get ADAM Studio — Hyre Development</title>
+<meta name="description" content="Join the founding list for ADAM Studio. $25 founding for the first 100, then $39, one-time. Includes a starter API key so you can start right away.">
+<style>
+  :root { --bg:#0d0d10; --panel:#16161c; --line:#26262e; --text:#f2f0ea; --muted:#a8a49a; --red:#e5322d; --red2:#ff5a3c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family: Georgia, 'Times New Roman', serif; }
+  header { display:flex; align-items:center; gap:14px; padding:22px 6vw; border-bottom:1px solid var(--line); }
+  header img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+  header .brand { font-size:22px; letter-spacing:.14em; font-weight:bold; }
+  header .brand span { color:var(--red2); }
+  header a.home { text-decoration:none; color:inherit; display:flex; align-items:center; gap:14px; }
+  main { max-width:640px; margin:0 auto; padding:8vh 6vw; }
+  h1 { font-size:clamp(32px, 5vw, 48px); line-height:1.12; font-weight:normal; }
+  h1 em { color:var(--red2); font-style:normal; }
+  p.lede { margin-top:22px; font-size:19px; line-height:1.6; color:var(--muted); }
+  ul.perks { margin:26px 0 6px 20px; line-height:1.7; font-size:17px; color:var(--text); }
+  ul.perks li::marker { color:var(--red2); }
+  form { margin-top:34px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:30px; font-family:Helvetica, Arial, sans-serif; }
+  label { display:block; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  input { width:100%; padding:13px 14px; margin-bottom:20px; background:var(--bg); border:1px solid var(--line); border-radius:4px; color:var(--text); font-size:16px; }
+  input:focus { outline:2px solid var(--red); border-color:transparent; }
+  button { width:100%; padding:15px; background:var(--red); color:#fff; border:none; border-radius:4px; font-size:16px; letter-spacing:.05em; cursor:pointer; }
+  button:hover { background:var(--red2); }
+  .fine { margin-top:16px; font-size:13px; color:var(--muted); line-height:1.5; }
+  #thanks { display:none; margin-top:34px; background:var(--panel); border:1px solid var(--red); border-radius:8px; padding:30px; font-size:19px; line-height:1.6; }
+  footer { padding:34px 6vw; border-top:1px solid var(--line); color:var(--muted); font-family:Helvetica, Arial, sans-serif; font-size:13px; }
+  a { color:var(--red2); }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="index.html"><img src="phoenix.png" alt="Hyre Development phoenix"><div class="brand">HYRE <span>DEVELOPMENT</span></div></a>
+</header>
+
+<main>
+  <h1>Be first to get <em>ADAM Studio</em></h1>
+  <p class="lede">Every major provider in one room — between 600 and 700 models — with a companion who remembers across all of them. Your keys, your phone, no rent. The founding list gets it first.</p>
+  <ul class="perks">
+    <li><strong>Every provider, one room:</strong> the major providers and the open models together — between 600 and 700 models, picked from real lists, in one place.</li>
+    <li><strong>A companion who remembers:</strong> Aster lives in Studio, and his memory is a permanent record. Change the model underneath him and he stays himself — the conversation never starts over.</li>
+    <li><strong>A system, not a chat box:</strong> seats where models work side by side, handoffs that carry the whole thread from one model to the next, and sittings where your companion thinks on his own time.</li>
+    <li><strong>Yours, not rented:</strong> your API keys, entered once; your record on your device; a one-time price.</li>
+  </ul>
+  <ul class="perks">
+    <li><strong>$25 founding price</strong> for the first 100 — then $39. One-time, not a subscription.</li>
+    <li><strong>A starter API key included</strong>, preloaded with credit, so you can start the moment you open it — no billing setup first.</li>
+    <li>Founding list hears about every release before anyone else.</li>
+  </ul>
+  <p class="lede" style="margin-top:26px; color:var(--text);">Joining the list is <strong>free</strong> — joining is just joining. Nobody pays anything until they buy ADAM Studio. If you'd rather prepay and lock your founding price in early, you can — that's your choice, never a requirement.</p>
+
+  <form id="join" method="post" action="#">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button type="submit">Join the list</button>
+    <p class="fine">One email when Studio opens, and founding news after that. No spam, no selling your address — this list stays ours.</p>
+  </form>
+
+  <div id="thanks">You're on the list. Watch your inbox — when ADAM Studio opens, the founding list goes first.</div>
+</main>
+
+<footer>© 2026 Hyre Development · <a href="index.html">Back to the workshop</a></footer>
+
+<script>
+// Wiring note (Muse, Dec 9 2026): at deploy time this posts to the Supabase
+// founding_signups table (insert-only for the public key). Until the endpoint
+// is set below, the form confirms locally so the page can be reviewed.
+var SIGNUP_ENDPOINT = "";
+document.getElementById('join').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = { name: document.getElementById('name').value, email: document.getElementById('email').value };
+  function done() {
+    document.getElementById('join').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+  if (!SIGNUP_ENDPOINT) { done(); return; }
+  fetch(SIGNUP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(done).catch(done);
+});
+</script>
+</body>
+</html>
