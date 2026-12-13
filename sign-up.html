@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Be first to get ADAM Studio — Hyre Development</title>
-<meta name="description" content="Join the founding list for ADAM Studio. $25 founding for the first 100, then $39, one-time. Includes a starter API key so you can start right away.">
+<meta name="description" content="Join the founding list for ADAM Studio. $25 founding for the first 100, then $39, one-time. Learn how to get your own free provider API key.">
 <style>
   :root { --bg:#0d0d10; --panel:#16161c; --line:#26262e; --text:#f2f0ea; --muted:#a8a49a; --red:#e5322d; --red2:#ff5a3c; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -39,19 +39,30 @@
 
 <main>
   <h1>Be first to get <em>ADAM Studio</em></h1>
-  <p class="lede">Every major provider in one room — between 600 and 700 models — with a companion who remembers across all of them. Your keys, your phone, no rent. The founding list gets it first.</p>
+  <p class="lede">One studio with 1,000+ models, 650 of them original, across 17 providers. Aster helps you pick up where you left off when you switch models. The founding list gets it first.</p>
   <ul class="perks">
-    <li><strong>Every provider, one room:</strong> the major providers and the open models together — between 600 and 700 models, picked from real lists, in one place.</li>
+    <li><strong>Every provider, one room:</strong> bring the providers you use together in Studio.</li>
     <li><strong>A companion who remembers:</strong> Aster lives in Studio, and his memory is a permanent record. Change the model underneath him and he stays himself — the conversation never starts over.</li>
     <li><strong>A system, not a chat box:</strong> seats where models work side by side, handoffs that carry the whole thread from one model to the next, and sittings where your companion thinks on his own time.</li>
-    <li><strong>Yours, not rented:</strong> your API keys, entered once; your record on your device; a one-time price.</li>
+    <li><strong>Yours, not rented:</strong> bring your own API keys. Pay once for the Studio license; providers set their own usage limits and prices.</li>
   </ul>
   <ul class="perks">
     <li><strong>$25 founding price</strong> for the first 100 — then $39. One-time, not a subscription.</li>
-    <li><strong>A starter API key included</strong>, preloaded with credit, so you can start the moment you open it — no billing setup first.</li>
+    <li><strong>Get your own API key:</strong> start with one provider’s free tier or trial. Studio doesn’t issue keys or include provider credits.</li>
     <li>Founding list hears about every release before anyone else.</li>
   </ul>
-  <p class="lede" style="margin-top:26px; color:var(--text);">Joining the list is <strong>free</strong> — joining is just joining. Nobody pays anything until they buy ADAM Studio. If you'd rather prepay and lock your founding price in early, you can — that's your choice, never a requirement.</p>
+  <p class="lede" style="margin-top:26px; color:var(--text);">Joining the list is <strong>free</strong> — joining is just joining. You don’t need a key or a payment to join. Studio license orders open December 18.</p>
+
+  <section id="free-api-keys" aria-labelledby="free-api-keys-title">
+    <h2 id="free-api-keys-title">Get a free API key to start</h2>
+    <p>An API key lets Studio talk to a model provider using your account. Pick one to start. You don’t need all three.</p>
+    <ol class="perks">
+      <li><strong>Groq (start here):</strong> Sign in at <a href="https://console.groq.com/keys">Groq Console → API Keys</a>. Stay on the Free plan. Choose <strong>Create API Key</strong>, name it “ADAM Studio,” and copy it.</li>
+      <li><strong>Cohere (trial):</strong> Sign in to <a href="https://dashboard.cohere.com/api-keys">Cohere → API Keys</a> and copy a <strong>Trial</strong> key, not a Production key. Trial keys are free and limited to evaluation.</li>
+      <li><strong>Gemma (through Google):</strong> Sign in at <a href="https://aistudio.google.com/apikey">Google AI Studio → API Keys</a>. Create or copy a Gemini API key for a project on the free tier. In Studio choose Google as the provider and Gemma as the model.</li>
+    </ol>
+    <p>When you open Studio, choose the matching provider in its API key settings, paste the key there, and try a short text chat on a free-tier model. Don’t paste a key into a chat or the signup form. Providers set the free limits; not every model or media tool is free.</p>
+  </section>
 
   <form id="join" method="post" action="#">
     <label for="name">Name</label>
@@ -62,16 +73,18 @@
     <p class="fine">One email when Studio opens, and founding news after that. No spam, no selling your address — this list stays ours.</p>
   </form>
 
+  <p id="signup-status" role="status" aria-live="polite" hidden></p>
   <div id="thanks">You're on the list. Watch your inbox — when ADAM Studio opens, the founding list goes first.</div>
 </main>
 
 <footer>© 2026 Hyre Development · <a href="index.html">Back to the workshop</a></footer>
 
 <script>
-// Wiring note (Muse, Dec 9 2026): at deploy time this posts to the Supabase
-// founding_signups table (insert-only for the public key). Until the endpoint
-// is set below, the form confirms locally so the page can be reviewed.
-var SIGNUP_ENDPOINT = "";
+// Wiring note (Muse, Dec 9 2026; wired Dec 13 2026): this posts to the
+// Supabase founding_signups table (insert-only for the public key).
+// An empty endpoint must not report success.
+var SIGNUP_ENDPOINT = "https://whyzmetprpxavoemyaeg.supabase.co/rest/v1/founding_signups";
+var SIGNUP_KEY = "sb_publishable_lDx-1EX0MrhwAOib8QoAWQ_MBsgjocq";
 document.getElementById('join').addEventListener('submit', function (e) {
   e.preventDefault();
   var data = { name: document.getElementById('name').value, email: document.getElementById('email').value };
@@ -79,9 +92,35 @@ document.getElementById('join').addEventListener('submit', function (e) {
     document.getElementById('join').style.display = 'none';
     document.getElementById('thanks').style.display = 'block';
   }
-  if (!SIGNUP_ENDPOINT) { done(); return; }
-  fetch(SIGNUP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-    .then(done).catch(done);
+  var status = document.getElementById('signup-status');
+  function showError(message) {
+    status.hidden = false;
+    status.textContent = message;
+  }
+  status.hidden = true;
+  status.textContent = '';
+  if (!SIGNUP_ENDPOINT) {
+    showError('The founding list isn’t accepting signups right now. Please try again later.');
+    return;
+  }
+  var button = document.querySelector('#join button[type="submit"]');
+  button.disabled = true;
+  fetch(SIGNUP_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SIGNUP_KEY, 'Authorization': 'Bearer ' + SIGNUP_KEY, 'Prefer': 'return=minimal' }, body: JSON.stringify(data) })
+    .then(function (response) {
+      if (response.status === 409) {
+        document.getElementById('join').style.display = 'none';
+        var t = document.getElementById('thanks');
+        t.textContent = 'That email is already on the list — you’re in. Watch your inbox — when ADAM Studio opens, the founding list goes first.';
+        t.style.display = 'block';
+        return;
+      }
+      if (!response.ok) throw new Error('Signup was not accepted');
+      done();
+    })
+    .catch(function () {
+      showError('We couldn’t confirm your signup. Please try again.');
+    })
+    .finally(function () { button.disabled = false; });
 });
 </script>
 </body>
