@@ -19,7 +19,10 @@
   nav a:hover { color:var(--text); }
   nav a.cta { color:#fff; background:var(--red); padding:9px 16px; border-radius:4px; }
   nav a.cta:hover { background:var(--red2); }
-  .hero { padding:9vh 6vw 7vh; max-width:1100px; }
+  .hero { padding:9vh 6vw 7vh; max-width:1100px; position:relative; overflow:hidden; }
+  .hero > *:not(.phoenix-bg) { position:relative; z-index:1; }
+  .phoenix-bg { position:absolute; top:-170px; right:-190px; width:min(1020px, 145vw); height:auto; z-index:0; opacity:.5; pointer-events:none; }
+  body { overflow-x:hidden; }
   .hero h1 { font-size:clamp(38px, 6vw, 68px); line-height:1.08; font-weight:normal; }
   .hero h1 em { color:var(--red2); font-style:normal; }
   .hero p { margin-top:26px; font-size:clamp(17px, 2vw, 21px); line-height:1.6; color:var(--muted); max-width:720px; }
@@ -52,12 +55,14 @@
   <div class="brand">HYRE <span>DEVELOPMENT</span></div>
   <nav>
     <a href="#work">Work</a>
+    <a href="#studio-features">Features</a>
     <a href="#mission">Mission</a>
-    <a class="cta" href="sign-up.html">Get ADAM Studio first</a>
+    <a class="cta" href="preorder.html">Pre-order ADAM Studio</a>
   </nav>
 </header>
 
 <div class="hero">
+  <img class="phoenix-bg" src="phoenix-dashes.svg" alt="" aria-hidden="true">
   <h1>Useful ideas. Working software. <em>Built with intent.</em></h1>
   <p>I'm Hyre — a self-taught builder. Everything here started as a way I got wronged by the tools I had to use, turned into an easier path for the next person. The mission is a model-independent harness: the harness is ours and permanent, models are rented and swap underneath it.</p>
   <div class="cta-row">
@@ -71,10 +76,27 @@
   <div class="feature">
     <h3>ADAM Studio</h3>
     <p class="sub">And inside it, <strong>Aster</strong> — your companion, raised not built, who greets you, remembers you, and picks up where you left off across every model in the room.</p>
-    <p>Every major provider in one room — between 600 and 700 models, all reachable from one place. Switch models mid-thought and the memory, the personality, and the thread stay. A system, not a chat box: seats where models work together, handoffs that carry the whole conversation, a record that never loses a link.</p>
+    <p>Every major provider in one room — over 1,000 models across 17 providers, all reachable from one place. Switch models mid-thought and the memory, the personality, and the thread stay. A system, not a chat box: seats where models work together, handoffs that carry the whole conversation, a record that never loses a link.</p>
     <p>Inside Studio: a coding studio, audio, video, and music tools — and image editing two ways. An AI editor, and a simple editor of your own for the times the AI just can't get it right.</p>
     <p>Your keys, your phone, no rent. $25 founding for the first 100, then $39, one-time.</p>
     <img class="preview" src="studio-welcome.png" alt="ADAM Studio welcome screen — Aster greets you">
+  </div>
+
+  <h2 id="studio-features" style="margin-top:54px;">ADAM Studio — all the features</h2>
+  <div class="feature" style="margin-bottom:18px;">
+    <img class="preview" style="margin-top:0;" src="studio-welcome-branded.png" alt="ADAM Studio — Aster's welcome screen">
+    <p style="margin-top:22px;">One room, every model, and a companion who remembers. Here is the whole of it — nothing on this list is a promise; it is what Studio does today.</p>
+  </div>
+  <div class="work">
+    <div class="card"><h3>Every model in one room</h3><p>Over 1,000 models across 17 providers, endpoints preset — no wiring, no hunting for the right address. Switch models mid-thought and the memory, the personality, and the thread stay.</p></div>
+    <div class="card"><h3>Aster, your companion</h3><p>Raised, not built. Aster greets you, remembers you across every model in the room, and picks up where you left off. First run asks a simple question — someone or agent — and the companion can be turned off if you want none.</p></div>
+    <div class="card"><h3>Your keys, your device</h3><p>You bring your own keys, and they stay on your own device — never on our servers. Start free with a key from Groq, Cohere, or Google AI Studio: tap "Guide me" and Aster walks you to your first key and tests it with you.</p></div>
+    <div class="card"><h3>Chat, Picture, Video, Code</h3><p>Four ways to work from one box: talk it through, make and edit pictures two ways (an AI editor, and a simple editor of your own), work with video, and build in the coding studio.</p></div>
+    <div class="card"><h3>Models that check each other</h3><p>Seats where models work together at a table — handoffs that carry the whole conversation, and a shared record that never loses a link. One model writes; another reads it fresh and catches what the writer missed.</p></div>
+    <div class="card"><h3>A browser of its own</h3><p>Hyre Browser is built in — the companion's own real browser, for searching, reading, and working on the web with you, instead of guessing at it.</p></div>
+    <div class="card"><h3>Music and audio tools</h3><p>A bench for making music and working with sound, alongside the picture and video tools — the whole creative kit in the same room as everything else.</p></div>
+    <div class="card"><h3>A local model, if your machine can</h3><p>Studio can ship with a small local model (Qwen3-4B) for machines that meet the specs — 8 GB of memory and a 4-core processor. Studio runs fine without it; the local option is there for people who know what they're doing.</p></div>
+    <div class="card"><h3>Honest pricing</h3><p>The license is one-time: $25 founding for the first 100, then $39 — yours for good, and the desktop works with the web service off. On the web, start free with your own key; the hosted web service is $2.50 a month or $25 a year, for the roof it runs under.</p></div>
   </div>
 
   <h2 style="margin-top:54px;">The development line</h2>
@@ -99,11 +121,6 @@
     <div class="card"><h3><a href="https://dad.hounddogsearch.com">Dad Search</a></h3><p>Plain words in, the right query out. Search help for everybody.</p></div>
     <div class="card"><h3><a href="https://hyreauto.app">Hyre Auto</a></h3><p>AI car diagnostics that explain what's wrong in words a person can act on.</p></div>
     <div class="card"><h3><a href="https://facebook.com/61597592752511">Hyre Development on Facebook</a></h3><p>Where we build in public — posts, corrections and all.</p></div>
-  </div>
-
-  <h2 style="margin-top:54px;">Neighbors we trust</h2>
-  <div class="work">
-    <div class="card"><h3><a href="https://termphin.dev">Termphin</a></h3><p>The SSH terminal that never loses your session. Free and open source — run an AI agent on your own machine, walk away, and get a tap on the shoulder when it needs you. Not ours; we use it and recommend it.</p></div>
   </div>
 </section>
 
