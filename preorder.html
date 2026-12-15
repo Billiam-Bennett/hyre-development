@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-order ADAM Studio | Hyre Development</title>
+<meta name="description" content="Pre-order ADAM Studio — one studio for every AI model, with a companion who remembers you. $25 founding license for the first 100, then $39. One-time license.">
+<style>
+  :root { --bg:#0d0d10; --panel:#16161c; --line:#26262e; --text:#f2f0ea; --muted:#a8a49a; --red:#e5322d; --red2:#ff5a3c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family: Georgia, 'Times New Roman', serif; }
+  a { color:inherit; }
+  header { display:flex; align-items:center; gap:14px; padding:22px 6vw; border-bottom:1px solid var(--line); }
+  header img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+  header .brand { font-size:22px; letter-spacing:.14em; font-weight:bold; }
+  header .brand span { color:var(--red2); }
+  nav { margin-left:auto; display:flex; gap:26px; font-family:Helvetica, Arial, sans-serif; font-size:14px; letter-spacing:.08em; text-transform:uppercase; }
+  nav a { text-decoration:none; color:var(--muted); }
+  nav a:hover { color:var(--text); }
+  nav a.cta { color:#fff; background:var(--red); padding:9px 16px; border-radius:4px; }
+  nav a.cta:hover { background:var(--red2); }
+  .hero { padding:9vh 6vw 5vh; max-width:1100px; }
+  .hero h1 { font-size:clamp(38px, 6vw, 64px); line-height:1.08; font-weight:normal; }
+  .hero h1 em { color:var(--red2); font-style:normal; }
+  .hero p { margin-top:26px; font-size:clamp(17px, 2vw, 21px); line-height:1.6; color:var(--muted); max-width:720px; }
+  section { padding:5vh 6vw; border-top:1px solid var(--line); }
+  section h2 { font-size:14px; font-family:Helvetica, Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--red2); margin-bottom:30px; }
+  .offer { background:var(--panel); border:1px solid var(--red); border-radius:8px; padding:38px; max-width:900px; }
+  .offer h3 { font-size:clamp(28px, 4vw, 40px); font-weight:normal; margin-bottom:14px; }
+  .offer p { color:var(--muted); line-height:1.6; font-size:18px; margin-top:14px; max-width:820px; }
+  .offer p.sub { color:var(--text); font-size:20px; margin-top:0; }
+  .offer ul { margin:20px 0 4px 22px; color:var(--muted); line-height:1.7; font-size:17px; }
+  .offer ul strong { color:var(--text); }
+  .price { display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-top:28px; }
+  .price .now { font-size:52px; color:var(--text); }
+  .price .then { color:var(--muted); font-size:18px; }
+  .price .then strong { color:var(--red2); }
+  .buy-row { margin-top:26px; display:flex; gap:16px; flex-wrap:wrap; font-family:Helvetica, Arial, sans-serif; align-items:center; }
+  .btn { display:inline-block; text-decoration:none; padding:15px 30px; border-radius:4px; font-size:16px; letter-spacing:.05em; border:none; cursor:pointer; }
+  .btn-red { background:var(--red); color:#fff; }
+  .btn-red:hover { background:var(--red2); }
+  .fine { margin-top:18px; font-size:14px; color:var(--muted); font-family:Helvetica, Arial, sans-serif; line-height:1.6; }
+  form { margin-top:6px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:30px; font-family:Helvetica, Arial, sans-serif; max-width:900px; }
+  form p { color:var(--muted); line-height:1.6; font-size:16px; margin-bottom:18px; font-family:Georgia, 'Times New Roman', serif; }
+  label { display:block; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .form-row { display:flex; gap:14px; flex-wrap:wrap; }
+  input[type="email"] { flex:1; min-width:260px; background:var(--bg); border:1px solid var(--line); border-radius:4px; color:var(--text); padding:14px 16px; font-size:16px; font-family:Helvetica, Arial, sans-serif; }
+  input[type="email"]:focus { outline:none; border-color:var(--red2); }
+  .confirm { margin-top:16px; color:var(--text); font-size:15px; display:none; }
+  footer { padding:34px 6vw; border-top:1px solid var(--line); color:var(--muted); font-family:Helvetica, Arial, sans-serif; font-size:13px; display:flex; gap:20px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <img src="phoenix.png" alt="Hyre Development phoenix">
+  <div class="brand">HYRE <span>DEVELOPMENT</span></div>
+  <nav>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#mission">Mission</a>
+    <a class="cta" href="preorder.html">Pre-order ADAM Studio</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Pre-orders are <em>open.</em></h1>
+  <p>ADAM Studio launches December 18, 2026. If you want it, you can pay for it now — and if you're not ready, leave an email below and we'll tell you the day it lands. No pressure either way.</p>
+</div>
+
+<section>
+  <h2>The founding license</h2>
+  <div class="offer">
+    <p class="sub">One studio for every AI model — and a companion who remembers you.</p>
+    <p>Over 1,000 models across 17 providers. Benches for chat, music, images, video, and coding. Aster, your companion, keeps persistent memory across sessions, devices, and models. You bring your own keys, and they stay on your device — never on our servers. Start free on Groq, Cohere, and Gemma, no card required.</p>
+    <ul>
+      <li><strong>December 18:</strong> Hyre Browser (free for everyone, forever), the Studio web app, and the phone app go live. Your license unlocks Studio on all of them.</li>
+      <li><strong>December 24, Christmas Eve:</strong> the desktop Studio lands, covered by the same license.</li>
+      <li><strong>Your license key arrives by email</strong> after you order. One purchase, every door.</li>
+    </ul>
+    <div class="price">
+      <div class="now">$25</div>
+      <div class="then">founding license, <strong>first 100 only</strong> — then $39. One time — the license is never a subscription.</div>
+    </div>
+    <div class="buy-row">
+      <!-- PAYPAL: replace the href below with the PayPal payment link for the $25 founding license. -->
+      <a class="btn btn-red" id="paypal-button" href="#">Pre-order with PayPal — $25</a>
+    </div>
+    <p class="fine">Pay now through PayPal. Your license key is emailed to the address on your PayPal receipt — keep that receipt. Founding licenses are counted in the order payments arrive; when the first 100 are gone, this page moves to the regular $39 license. The hosted web service is separate and always optional — $2.50 a month or $25 a year if you want Studio running on our roof; the license never needs it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Not ready yet?</h2>
+  <form id="notify" method="post" action="#">
+    <p>Ask to be kept informed. Leave your email and we'll send one update when ADAM Studio launches on December 18 — and that's the whole list. No drip campaign, no spam.</p>
+    <label for="email">Email address</label>
+    <div class="form-row">
+      <input type="email" id="email" name="email" required placeholder="you@example.com">
+      <button class="btn btn-red" type="submit">Keep me informed</button>
+    </div>
+    <p class="confirm" id="notify-confirm">You're on the list. We'll write once, on launch day. — Hyre Development</p>
+    <p class="confirm" id="notify-status" style="color:var(--red2)"></p>
+  </form>
+</section>
+
+<footer>
+  <div>Hyre Development — useful ideas, working software, built with intent.</div>
+  <div><a href="index.html">Home</a></div>
+  <div><a href="sign-up.html">Join the founding list</a></div>
+</footer>
+
+<script>
+// Wiring (Muse, Dec 14 2026): PAYPAL_LINK is the live PayPal payment link
+// for the founding license. The keep-me-informed form posts to the same
+// Supabase founding_signups table as the sign-up page (insert-only for the
+// public key) — the preorder list and the founding list are one list.
+// An empty endpoint must not report success.
+var PAYPAL_LINK = "https://www.paypal.com/ncp/payment/N83W9S6RA4D36";
+var NOTIFY_ENDPOINT = "https://whyzmetprpxavoemyaeg.supabase.co/rest/v1/founding_signups";
+var NOTIFY_KEY = "sb_publishable_lDx-1EX0MrhwAOib8QoAWQ_MBsgjocq";
+
+var paypalButton = document.getElementById('paypal-button');
+if (PAYPAL_LINK) { paypalButton.href = PAYPAL_LINK; }
+
+document.getElementById('notify').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var confirmEl = document.getElementById('notify-confirm');
+  var statusEl = document.getElementById('notify-status');
+  confirmEl.style.display = 'none';
+  statusEl.style.display = 'none';
+  statusEl.textContent = '';
+  if (!NOTIFY_ENDPOINT) {
+    statusEl.textContent = 'The list isn’t accepting signups right now. Please try again later.';
+    statusEl.style.display = 'block';
+    return;
+  }
+  var data = { name: '', email: document.getElementById('email').value };
+  var button = document.querySelector('#notify button[type="submit"]');
+  button.disabled = true;
+  fetch(NOTIFY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': NOTIFY_KEY, 'Authorization': 'Bearer ' + NOTIFY_KEY, 'Prefer': 'return=minimal' }, body: JSON.stringify(data) })
+    .then(function (response) {
+      if (response.status === 409) {
+        confirmEl.textContent = 'That email is already on the list — you’re in. We’ll write once, on launch day. — Hyre Development';
+        confirmEl.style.display = 'block';
+        return;
+      }
+      if (!response.ok) throw new Error('Signup was not accepted');
+      confirmEl.style.display = 'block';
+    })
+    .catch(function () {
+      statusEl.textContent = 'We couldn’t confirm your signup. Please try again.';
+      statusEl.style.display = 'block';
+    })
+    .finally(function () { button.disabled = false; });
+});
+</script>
+</body>
+</html>
