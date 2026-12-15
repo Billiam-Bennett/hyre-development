@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What We Run | Hyre Development</title>
+<meta name="description" content="The actual machines and parts the Hyre house runs on — what we bought, why, and good options if you can't afford that one.">
+<style>
+  :root { --bg:#0d0d10; --panel:#16161c; --line:#26262e; --text:#f2f0ea; --muted:#a8a49a; --red:#e5322d; --red2:#ff5a3c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family: Georgia, 'Times New Roman', serif; overflow-x:hidden; }
+  a { color:inherit; }
+  header { display:flex; align-items:center; gap:14px; padding:22px 6vw; border-bottom:1px solid var(--line); }
+  header img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+  header .brand { font-size:22px; letter-spacing:.14em; font-weight:bold; }
+  header .brand span { color:var(--red2); }
+  nav { margin-left:auto; display:flex; gap:26px; font-family:Helvetica, Arial, sans-serif; font-size:14px; letter-spacing:.08em; text-transform:uppercase; }
+  nav a { text-decoration:none; color:var(--muted); }
+  nav a:hover { color:var(--text); }
+  nav a.cta { color:#fff; background:var(--red); padding:9px 16px; border-radius:4px; }
+  nav a.cta:hover { background:var(--red2); }
+  .hero { padding:8vh 6vw 5vh; max-width:1100px; }
+  .hero h1 { font-size:clamp(34px, 5vw, 56px); line-height:1.12; font-weight:normal; }
+  .hero h1 em { color:var(--red2); font-style:normal; }
+  .hero p { margin-top:24px; font-size:clamp(17px, 2vw, 20px); line-height:1.6; color:var(--muted); max-width:760px; }
+  section { padding:5vh 6vw; border-top:1px solid var(--line); }
+  section h2 { font-size:14px; font-family:Helvetica, Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:var(--red2); margin-bottom:26px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; max-width:1200px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:26px; }
+  .card h3 { font-size:22px; font-weight:normal; margin-bottom:10px; }
+  .card p { color:var(--muted); line-height:1.55; font-size:16px; margin-top:10px; }
+  .card p strong { color:var(--text); }
+  .card .buy { display:inline-block; margin-top:16px; font-family:Helvetica, Arial, sans-serif; font-size:14px; letter-spacing:.05em; text-decoration:none; border:1px solid var(--line); padding:10px 18px; border-radius:4px; }
+  .card .buy:hover { border-color:var(--muted); }
+  .fine { max-width:820px; color:var(--muted); line-height:1.6; font-size:16px; }
+  .fine strong { color:var(--text); }
+  footer { padding:34px 6vw; border-top:1px solid var(--line); color:var(--muted); font-family:Helvetica, Arial, sans-serif; font-size:13px; display:flex; gap:20px; flex-wrap:wrap; }
+  footer a { text-decoration:none; }
+  footer a:hover { color:var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <img src="phoenix.png" alt="Hyre Development phoenix">
+  <div class="brand">HYRE <span>DEVELOPMENT</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="story.html">Our Story</a>
+    <a class="cta" href="preorder.html">Pre-order ADAM Studio</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>What we run. <em>Nothing here we wouldn't buy again.</em></h1>
+  <p>This is the actual hardware the house runs on — bought on a working man's budget, piece by piece, most of it second-hand or on sale. Every item below is the one we bought, or the one we'd buy if we were standing where you're standing. If you can afford that one, get that one. If you can't, the options under it are good options — we've checked them the way we check everything: against the record.</p>
+</div>
+
+<section>
+  <h2>The local model machine</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>The tower: a used Dell OptiPlex 9020</h3>
+      <p><strong>What we bought:</strong> a boring ex-office tower, i7-4770, for $100 a couple of years ago. It is now the house's always-on local model server.</p>
+      <p>The lesson travels: buy the boring office tower, not the gaming rig. Business desktops are built to run for a decade and sold for nothing when offices upgrade.</p>
+      <a class="buy" href="https://www.amazon.com/s?k=dell+optiplex+9020+tower" rel="nofollow sponsored noopener" target="_blank">Find one →</a>
+    </div>
+    <div class="card">
+      <h3>The card: MSI RTX 3060, 12 GB</h3>
+      <p><strong>What we bought:</strong> the 12 GB RTX 3060. For local models, memory is the whole game — 12 GB is what makes a real model fit on a card at this price.</p>
+      <p>If you can't afford that one: a used RTX 3060 12 GB is the same card with a past. Below that, an RTX 2060 12 GB still runs smaller models honestly. Don't buy an 8 GB card for local models — you'll outgrow it before the box warms up.</p>
+      <a class="buy" href="https://www.newegg.com/p/pl?d=rtx+3060+12gb" rel="nofollow sponsored noopener" target="_blank">Find one →</a>
+    </div>
+    <div class="card">
+      <h3>The memory: Timetec DDR3-1600, 2×8 GB</h3>
+      <p><strong>What we bought:</strong> a 2×8 GB DDR3-1600 kit for the OptiPlex's two empty slots — 8 GB becomes 24 GB, and the models stop swapping.</p>
+      <p>Check your own machine first: DDR3 and DDR4 are different animals and do not swap. The right kit is the one your board already speaks.</p>
+      <a class="buy" href="https://www.amazon.com/s?k=timetec+ddr3+1600+16gb+kit" rel="nofollow sponsored noopener" target="_blank">Find one →</a>
+    </div>
+    <div class="card">
+      <h3>The power supply: ASRock 550W</h3>
+      <p><strong>What we bought:</strong> a 550W supply to replace the OptiPlex's stock unit, which can't feed a real graphics card. Dell towers also need a 24-to-8-pin adapter for a standard supply — a small part that stops the whole job if you forget it.</p>
+      <a class="buy" href="https://www.amazon.com/s?k=550w+power+supply+80+plus" rel="nofollow sponsored noopener" target="_blank">Find one →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The honest part</h2>
+  <p class="fine"><strong>Links on this page are affiliate links.</strong> If you buy through one, we earn a small cut at no extra cost to you — it's one of the ways the house pays for itself. We only list what we run, or what we would run with our own money. If a part ever lets us down, it comes off this page and we'll say why.</p>
+</section>
+
+<footer>
+  <div>Hyre Development — useful ideas, working software, built with intent.</div>
+  <div><a href="index.html">Home</a></div>
+  <div><a href="story.html">Our Story</a></div>
+  <div><a href="sign-up.html">Join the founding list</a></div>
+</footer>
+</body>
+</html>
