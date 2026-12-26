@@ -54,7 +54,7 @@
   <h1>Be first to get <em>ADAM Studio</em></h1>
   <section id="giveaway" aria-labelledby="giveaway-title" style="border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:20px 22px; margin-top:26px;">
     <h2 id="giveaway-title" style="margin-bottom:8px;">The founding giveaway has closed — and there was no draw.</h2>
-    <p>The founding list closed on December 24, 2026. In the end the list held four real accounts, so there was nothing to draw for: every one of them gets the founding license free — the $25 license: one-time, no subscription, yours for good. We’re reaching out to each of them directly.</p>
+    <p>The founding list closed on December 24, 2026. In the end, nobody entered through this page — and four people signed up in the app itself. There was nothing to draw for: each of those four gets the founding license free — the $25 license: one-time, no subscription, yours for good. We’re reaching out to each of them directly.</p>
     <p class="fine" style="margin-top:10px;">Entries closed December 24, 2026, at 11:59 PM Eastern. No purchase was necessary.</p>
   </section>
   <p class="lede">One studio, 23 providers, one companion who stays himself across every model. Aster helps you pick up where you left off when you switch models. The founding list gets it first.</p>
@@ -70,7 +70,7 @@
     <li><strong>Get your own API key:</strong> start with one provider’s free tier or trial. Studio doesn’t issue keys or include provider credits.</li>
     <li>Founding list hears about every release before anyone else.</li>
   </ul>
-  <p class="lede" style="margin-top:26px; color:var(--text);">Joining the list is <strong>free</strong> — joining is just joining. You don’t need a key or a payment to join. Studio is live on the web now; desktop arrives December 24.</p>
+  <p class="lede" style="margin-top:26px; color:var(--text);">Joining the list is <strong>free</strong> — joining is just joining. You don’t need a key or a payment to join. Studio is live on the web now, and the desktop beta is live too.</p>
 
   <section id="free-api-keys" aria-labelledby="free-api-keys-title">
     <h2 id="free-api-keys-title">Get a free API key to start</h2>
@@ -93,7 +93,7 @@
   </form>
 
   <p id="signup-status" role="status" aria-live="polite" hidden></p>
-  <div id="thanks">You're on the list. Watch your inbox — when ADAM Studio opens, the founding list goes first.</div>
+  <div id="thanks">You're on the list. Watch your inbox — we'll be in touch.</div>
 </main>
 
 <footer>© 2026 Hyre Development · <a href="/">Back to the workshop</a> · <a href="mailto:support@hyredevelopment.com">support@hyredevelopment.com</a></footer>
@@ -129,7 +129,7 @@ document.getElementById('join').addEventListener('submit', function (e) {
       if (response.status === 409) {
         document.getElementById('join').style.display = 'none';
         var t = document.getElementById('thanks');
-        t.textContent = 'That email is already on the list — you’re in. Watch your inbox — when ADAM Studio opens, the founding list goes first.';
+        t.textContent = 'That email is already on the list — you’re in. Watch your inbox — we’ll be in touch.';
         t.style.display = 'block';
         return;
       }
