@@ -55,6 +55,7 @@
   .announce .btn-white:hover { background:#ffe9e6; }
   .announce .web-link { display:block; margin-top:16px; color:#fff; font-size:14px; letter-spacing:.04em; }
   .announce .announce-desktop { margin-top:14px; font-size:15px; opacity:.92; }
+  @media (max-width:720px) { header { flex-wrap:wrap; } nav { margin-left:0; flex-wrap:wrap; gap:12px; } .feature { padding:24px; } }
 </style>
 <link rel="canonical" href="https://hyredevelopment.com/">
 <link rel="icon" href="/phoenix.png" type="image/png">
@@ -85,7 +86,7 @@
       "@type": "SoftwareApplication",
       "name": "ADAM Studio",
       "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web, Android, Windows",
+      "operatingSystem": "Web, Android, Linux",
       "url": "https://anotherdamnaimodel.com",
       "offers": { "@type": "Offer", "price": "25.00", "priceCurrency": "USD" }
     }
@@ -95,10 +96,11 @@
 </head>
 <body>
 <div class="announce">
-  <div class="announce-head">ADAM Studio is live on the web — desktop arrives December 24.</div>
-  <p>Try the free Android version now — bring your own key, no account needed to download.</p>
-  <a class="btn-white" href="https://hyredevelopment.com/download.html">Get the free Android app</a>
+  <div class="announce-head">ADAM Studio is live on the web and Linux.</div>
+  <p>Download the free Linux desktop app for Ubuntu 22.04, 24.04 and 26.04. Windows coming soon.</p>
+  <a class="btn-white" href="adam-studio-desktop.html">Download ADAM Studio for Linux</a>
   <a class="web-link" href="https://anotherdamnaimodel.com">Or open ADAM Studio on the web</a>
+  <a class="web-link" href="download.html">Get the free Android app</a>
 </div>
 
 <header>
@@ -111,7 +113,7 @@
     <a href="journal.html">Journal</a>
     <a href="muse-journal.html">Muse's Journal</a>
     <a href="https://anotherdamnaimodel.com">ADAM Studio</a>
-    <a class="cta" href="preorder.html">Pre-order ADAM Studio</a>
+    <a class="cta" href="adam-studio-desktop.html">Desktop downloads</a>
   </nav>
 </header>
 
@@ -132,7 +134,8 @@
     <p class="sub">And inside it, <strong>Aster</strong> — your companion, raised not built, who greets you, remembers you, and picks up where you left off across every model in the room.</p>
     <p>Every major provider in one room, all reachable from one place. Switch models mid-thought and the memory, the personality, and the thread stay. A system, not a chat box: seats where models work together, handoffs that carry the whole conversation, a record that never loses a link.</p>
     <p>Inside Studio: a coding studio, audio, video, and music tools — and image editing two ways. An AI editor, and a simple editor of your own for the times the AI just can't get it right.</p>
-    <p>Your keys, your phone, no rent. $25 founding for the first 100, then $39, one-time.</p>
+    <p>Bring your own keys. Start free on the web or download the free Linux app. Desktop licence sales are coming soon: $25 one-time for the first 100, then $39. The web plan is separate.</p>
+    <div class="cta-row" style="margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;"><a class="btn btn-red" href="adam-studio-desktop.html">Download for Linux</a><a class="btn btn-ghost" href="https://anotherdamnaimodel.com/">Try the web Studio</a></div>
   </div>
 
   <h2 style="margin-top:54px;">In the press</h2>
@@ -155,7 +158,7 @@
     <div class="card"><h3>A browser of its own</h3><p>A real browser, built in — the companion's own, for searching, reading, and working on the web with you, instead of guessing at it. The standalone Hyre Browser arrives January 5.</p></div>
     <div class="card"><h3>Music and audio tools</h3><p>A bench for making music and working with sound, alongside the picture and video tools — the whole creative kit in the same room as everything else.</p></div>
     <div class="card"><h3>A local model, if your machine can</h3><p>Studio can ship with a small local model (Qwen3-4B) for machines that meet the specs — 8 GB of memory and a 4-core processor. Studio runs fine without it; the local option is there for people who know what they're doing.</p></div>
-    <div class="card"><h3>Honest pricing</h3><p>The license is one-time: $25 founding for the first 100, then $39 — yours for good, and the desktop app runs on your own machine. On the web, start free: the free version carries three providers — Groq, Cohere, and Google AI Studio — all with free tiers, your own key. The full web app is $25 a year: every provider, plus custom endpoints, on any screen — and it bridges your phone and desktop apps. On Android, the full phone app is $25, one time. The one-time license never needs it.</p></div>
+    <div class="card"><h3>Honest pricing</h3><p>Desktop licence sales are coming soon: $25 one-time for the first 100, then $39. On the web, start free with your own Groq, Cohere or Google AI Studio key, including the supported Google media models your key can access. Studio Unlimited on the web is $2.50/month or $25/year, separate from the desktop licence. The annual plan includes Android; the monthly plan does not. See <a href="https://anotherdamnaimodel.com/pricing">current Studio pricing</a>.</p></div>
   </div>
   <p class="fine">I know how fast technology will be moving, and keeping up with it in ADAM Studio will be my main job. Updates will be posted regularly, with no extra charge, unless they come with accompanying specialized tools.</p>
   <p class="fine">I built Studio for myself first, and I use it every day. I want it at frontier level at all times. Bug reports are welcome — encouraged, even — if I don't find them myself first. Suggestions too: if you wish it did something, say so.</p>
@@ -163,7 +166,7 @@
   <h2 style="margin-top:54px;">The development line</h2>
   <p class="sub">Each of these is its own product, with its own price — none of them is an add-on to Studio.</p>
   <div class="work">
-    <div class="card"><h3>Hyre Companion</h3><p>Aster, a companion who grows alongside you, with memory, a shared space, and a corner of his own. $15 one-time on desktop/phone, or on the web $15/year or $2/month</p><p style="margin-top:12px;"><a href="companion-app.html">More about Hyre Companion →</a></p></div>
+    <div class="card"><h3>Hyre Companion</h3><p>Aster, a companion who grows alongside you, with memory, a shared space, and a corner of his own. Live now on the web — free with your own provider keys, or $15/year or $2/month; $15 one-time on desktop/phone.</p><p style="margin-top:12px;"><a href="companion-app.html">More about Hyre Companion →</a> · <a href="https://astercompanion.com/">Open the web app →</a> · <a href="https://astercompanion.com/linux/">Free Linux download →</a></p></div>
     <div class="card"><h3>The Conference Studio</h3><p>One room, one shared screen, everybody in it — your companions, your friends' agents, and you in the chair. Built for the work one model alone can't hold.</p><p style="margin-top:12px;"><a href="conference-studio.html">More about Conference Studio →</a></p></div>
     <div class="card"><h3>AI Consultation for Small Businesses</h3><p>Local and remote AI help for small businesses — a free 30-minute AI Check-Up, then a setup on your own accounts and keys, with training for you and your staff. No subscription, no upsell.</p><p style="margin-top:12px;"><a href="services.html">More about Services →</a></p></div>
     <div class="card"><h3>App Builder</h3><p>Describe the app, build it at the table, ship it. $25 per device — and on the web, $25 a year with hosting included. Coming January 5.</p><p style="margin-top:12px;"><a href="app-builder.html">More about App Builder →</a></p></div>
